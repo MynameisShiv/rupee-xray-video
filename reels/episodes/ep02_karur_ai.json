@@ -1,0 +1,43 @@
+{"bpm": 100, "end": 29.8, "scenes": [
+ {"bar": 0, "lines": [
+  {"t": "Tamil Nadu, Karur.", "size": 80, "w": "Medium", "beat": 0, "anim": "slide"},
+  {"t": "Factory workers", "size": 130, "w": "Black", "beat": 1},
+  {"t": "sar pe camera pehne.", "size": 90, "w": "Bold", "beat": 2}]},
+ {"bar": 1, "lines": [
+  {"t": "Kyun?", "size": 260, "w": "Black", "beat": 0}]},
+ {"bar": 2, "lines": [
+  {"t": "Unka har move", "size": 140, "w": "Black", "beat": 0},
+  {"t": "record ho raha hai.", "size": 100, "w": "Bold", "beat": 2, "anim": "slide"}]},
+ {"bar": 3, "lines": [
+  {"t": "Roz ka", "size": 100, "w": "Bold", "beat": 0, "anim": "slide"},
+  {"t": "normal kaam.", "size": 160, "w": "Black", "beat": 1}]},
+ {"bar": 4, "lines": [
+  {"t": "Footage jaata hai", "size": 110, "w": "Bold", "beat": 0},
+  {"t": "US ke clients", "size": 150, "w": "Black", "beat": 1.5},
+  {"t": "ke AI datasets mein.", "size": 80, "w": "Medium", "beat": 2.5, "dim": true, "anim": "slide"}]},
+ {"bar": 5, "lines": [
+  {"t": "Taaki machines", "size": 140, "w": "Black", "beat": 0, "anim": "glitch"},
+  {"t": "insaano jaisa kaam", "size": 110, "w": "Black", "beat": 1, "anim": "glitch"},
+  {"t": "seekh sakein.", "size": 110, "w": "Black", "beat": 2, "anim": "glitch"}]},
+ {"bar": 6, "flash": true, "shake": true, "lines": [
+  {"t": "+₹{n}", "size": 240, "w": "Black", "beat": 0, "accent": true, "count": [0, 300, 0.6]},
+  {"t": "per ghanta extra", "size": 100, "w": "Bold", "beat": 2, "anim": "slide"}]},
+ {"bar": 7, "lines": [
+  {"t": "sirf headset", "size": 140, "w": "Black", "beat": 0},
+  {"t": "pehenne ke liye.", "size": 110, "w": "Bold", "beat": 1.5, "anim": "slide"}]},
+ {"bar": 8, "lines": [
+  {"t": "Aaj woh", "size": 110, "w": "Bold", "beat": 0, "anim": "slide"},
+  {"t": "AI ko sikha", "size": 160, "w": "Black", "beat": 1},
+  {"t": "rahe hain.", "size": 160, "w": "Black", "beat": 2}]},
+ {"bar": 9, "lines": [
+  {"t": "Sawaal ye hai:", "size": 90, "w": "Medium", "beat": 0, "anim": "slide"},
+  {"t": "kal ye kaam", "size": 160, "w": "Black", "beat": 1},
+  {"t": "kiska hoga?", "size": 160, "w": "Black", "beat": 2, "underline": true}]},
+ {"bar": 10, "lines": [
+  {"t": "Comment karo", "size": 130, "w": "Black", "beat": 0},
+  {"t": "tumhara jawab ↓", "size": 90, "w": "Bold", "beat": 1.5, "anim": "slide"}]},
+ {"bar": 11, "bars": 1.5, "flash": true, "lines": [
+  {"t": "RUPEE X-RAY", "size": 112, "w": "Black", "beat": 0, "track": 4},
+  {"t": "paise ka sach, bina filter", "size": 54, "w": "Medium", "beat": 1.5, "dim": true, "anim": "slide"},
+  {"t": "Follow karo →", "size": 64, "w": "Bold", "beat": 2.5, "anim": "slide"}]}
+]}

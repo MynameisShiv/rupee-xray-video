@@ -1,0 +1,43 @@
+{
+  "bpm": 100,
+  "end": 27.4,
+  "scenes": [
+    {"bar": 0, "lines": [
+      {"t": "Tumhara", "size": 80, "w": "Medium", "beat": 0, "anim": "slide"},
+      {"t": "₹200 ka", "size": 190, "w": "Black", "beat": 1},
+      {"t": "food order", "size": 110, "w": "ExtraBold", "beat": 2}]},
+    {"bar": 1, "lines": [
+      {"t": "actually", "size": 80, "w": "Medium", "beat": 0, "anim": "slide"},
+      {"t": "kitne ka", "size": 160, "w": "Black", "beat": 1},
+      {"t": "hai?", "size": 230, "w": "Black", "beat": 2}]},
+    {"bar": 2, "lines": [
+      {"t": "Hafte mein", "size": 100, "w": "Bold", "beat": 0, "anim": "slide"},
+      {"t": "sirf 4 baar.", "size": 140, "w": "Black", "beat": 1}]},
+    {"bar": 3, "lines": [
+      {"t": "₹200 × 4", "size": 170, "w": "Black", "beat": 0},
+      {"t": "= ₹800", "size": 170, "w": "Black", "beat": 2, "dim": false}]},
+    {"bar": 4, "lines": [
+      {"t": "Har hafta.", "size": 130, "w": "Black", "beat": 0},
+      {"t": "Saal ke", "size": 90, "w": "Medium", "beat": 2, "dim": true, "anim": "slide"},
+      {"t": "52 hafte.", "size": 150, "w": "Black", "beat": 2.5}]},
+    {"bar": 5, "lines": [
+      {"t": "₹800 × 52", "size": 160, "w": "Black", "beat": 0, "anim": "glitch"},
+      {"t": "= ?", "size": 200, "w": "Black", "beat": 2, "anim": "glitch"}]},
+    {"bar": 6, "flash": true, "shake": true, "lines": [
+      {"t": "₹{n}", "size": 200, "w": "Black", "beat": 0, "accent": true, "count": [0, 41600, 0.7]},
+      {"t": "har saal.", "size": 110, "w": "Bold", "beat": 2, "anim": "slide"}]},
+    {"bar": 7, "lines": [
+      {"t": "Matlab har mahine", "size": 80, "w": "Medium", "beat": 0, "anim": "slide"},
+      {"t": "≈ ₹3,467", "size": 180, "w": "Black", "beat": 1}]},
+    {"bar": 8, "lines": [
+      {"t": "Order band", "size": 138, "w": "Black", "beat": 0},
+      {"t": "mat karo.", "size": 138, "w": "Black", "beat": 1}]},
+    {"bar": 9, "lines": [
+      {"t": "Bas", "size": 110, "w": "Bold", "beat": 0, "anim": "slide"},
+      {"t": "gin lo.", "size": 230, "w": "Black", "beat": 1, "underline": true}]},
+    {"bar": 10, "bars": 1.5, "flash": true, "lines": [
+      {"t": "RUPEE X-RAY", "size": 112, "w": "Black", "beat": 0, "track": 4},
+      {"t": "paise ka sach, bina filter", "size": 54, "w": "Medium", "beat": 1.5, "dim": true, "anim": "slide"},
+      {"t": "Follow karo →", "size": 64, "w": "Bold", "beat": 2.5, "anim": "slide"}]}
+  ]
+}
