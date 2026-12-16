@@ -18,6 +18,14 @@ SEG = [
     (23.5, 26.8, 'type', ['Sawaal ye hai:', 'kal ye kaam', 'kiska hoga?']),
     (26.8, 30.0, 'end', ['FOOTAGE ENDS', 'RUPEE X-RAY', 'follow karo · comment karo']),
 ]
+# reading pass: every typed segment lasts long enough to read after typing finishes
+_n, _t = [], SEG[0][0]
+for _st, _en, _k, _ls in SEG:
+    _d = _en - _st
+    if _k == 'type': _d = max(_d, sum(len(l) for l in _ls) / 26 + 0.5 + 0.2 * sum(len(l.split()) for l in _ls))
+    elif _k == 'stamp': _d = max(_d, 4.4)
+    _n.append((round(_t, 2), round(_t + _d, 2), _k, _ls)); _t += _d
+SEG = _n; END = SEG[-1][1]; DROP = [x for x in SEG if x[2] == 'stamp'][0][0]
 CUTS = [s[0] for s in SEG[1:]]
 
 # ---------------- music ----------------
@@ -48,7 +56,7 @@ while t < DROP - 0.2:
     gap = 1.05 - 0.45 * (t - 5) / (DROP - 5)
     put(thump(), t); put(thump(0.6), t + 0.22); t += gap
 t = DROP + 0.9
-while t < 26.5:
+while t < SEG[-1][0] - 0.3:
     put(thump(0.7), t); put(thump(0.45), t + 0.2); t += 0.85
 # clock ticks
 for k in np.arange(0.3, DROP, 0.5):
@@ -66,7 +74,7 @@ put(boom * 0.95, DROP)
 hi = t_(9.0); put(np.sin(2 * np.pi * 880 * hi + 0.002 * np.sin(2 * np.pi * 5 * hi)) * 0.025 * np.minimum(1, hi / 2) * np.clip((9 - hi) / 2, 0, 1), DROP + 0.5)
 # tape-stop at end card
 ts = t_(1.2); f = 220 * (1 - ts / 1.2) ** 2 + 20
-put(np.sign(np.sin(2 * np.pi * np.cumsum(f) / SR)) * 0.08 * (1 - ts / 1.2), 26.8)
+put(np.sign(np.sin(2 * np.pi * np.cumsum(f) / SR)) * 0.08 * (1 - ts / 1.2), SEG[-1][0])
 mix = np.stack([L, R], 1); mix = np.tanh(mix * 1.2); mix /= np.abs(mix).max() / 0.9
 with wave.open('ep02_music.wav', 'wb') as w:
     w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((mix * 32767).astype(np.int16).tobytes())

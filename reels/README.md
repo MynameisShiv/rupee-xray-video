@@ -51,3 +51,11 @@ Captions and schedule live in Buffer (Instagram @rupeesxray, YouTube "Rupee X-Ra
 ## Rules
 
 No copied content, no invented stats, every number sourced. Free tools first; never buy anything without Shivi's OK.
+
+## Reading pace (since 16 Dec)
+
+Every line must stay on screen for at least **0.6 s + 0.25 s per word** after it has fully appeared.
+`fx.py` supports frame holds: `HOLDS="t1:d1,t2:d2" python episodes/ep07_vault.py out.mp4` freezes the
+frame at script time `t` for `d` extra seconds (grain keeps moving), and `make_music` re-times the track
+so the drop still lands on the reveal. The holds used for each episode are in `episodes/holds.txt`.
+EP02 stretches its typed segments itself; EP03 adds whole bars (`PX`) so it stays on the beat.
