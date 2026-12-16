@@ -1,0 +1,46 @@
+{"bpm": 100, "end": 29.8, "scenes": [
+ {"bar": 0, "lines": [
+  {"t": "Home loan hai?", "size": 140, "w": "Black", "beat": 0},
+  {"t": "Ye dekh lo.", "size": 110, "w": "Bold", "beat": 2, "anim": "slide"}]},
+ {"bar": 1, "lines": [
+  {"t": "4 December:", "size": 90, "w": "Medium", "beat": 0, "anim": "slide"},
+  {"t": "RBI ne repo rate", "size": 120, "w": "Black", "beat": 1},
+  {"t": "6% kar diya.", "size": 150, "w": "Black", "beat": 2}]},
+ {"bar": 2, "lines": [
+  {"t": "Ek jhatke mein", "size": 110, "w": "Bold", "beat": 0, "anim": "slide"},
+  {"t": "+0.50%", "size": 230, "w": "Black", "beat": 1}]},
+ {"bar": 3, "lines": [
+  {"t": "Kyunki mehngai", "size": 120, "w": "Black", "beat": 0},
+  {"t": "6% ke upar", "size": 150, "w": "Black", "beat": 1.5},
+  {"t": "chali gayi thi.", "size": 90, "w": "Medium", "beat": 2.5, "anim": "slide"}]},
+ {"bar": 4, "lines": [
+  {"t": "Example:", "size": 80, "w": "Medium", "beat": 0, "dim": true, "anim": "slide"},
+  {"t": "₹30 lakh loan", "size": 150, "w": "Black", "beat": 0.5},
+  {"t": "20 saal · 8.5% → 9%", "size": 90, "w": "Bold", "beat": 2}]},
+ {"bar": 5, "lines": [
+  {"t": "EMI ₹26,035", "size": 140, "w": "Black", "beat": 0, "anim": "glitch"},
+  {"t": "se ho jaati hai", "size": 90, "w": "Medium", "beat": 1.5, "anim": "glitch"},
+  {"t": "₹26,992", "size": 160, "w": "Black", "beat": 2.5, "anim": "glitch"}]},
+ {"bar": 6, "flash": true, "shake": true, "lines": [
+  {"t": "Loan ke end tak", "size": 100, "w": "Bold", "beat": 0, "anim": "slide"},
+  {"t": "+₹{n}", "size": 200, "w": "Black", "beat": 0.5, "accent": true, "count": [0, 229700, 0.8]},
+  {"t": "extra byaaj.", "size": 110, "w": "Bold", "beat": 2.5, "anim": "slide"}]},
+ {"bar": 7, "lines": [
+  {"t": "Yaani har mahine", "size": 90, "w": "Medium", "beat": 0, "anim": "slide"},
+  {"t": "₹957 zyada.", "size": 170, "w": "Black", "beat": 1}]},
+ {"bar": 8, "lines": [
+  {"t": "Agar bank", "size": 110, "w": "Bold", "beat": 0, "anim": "slide"},
+  {"t": "poora hike", "size": 150, "w": "Black", "beat": 1},
+  {"t": "pass kare.", "size": 150, "w": "Black", "beat": 2}]},
+ {"bar": 9, "lines": [
+  {"t": "Floating rate loan?", "size": 100, "w": "Bold", "beat": 0, "anim": "slide"},
+  {"t": "Apna bank SMS", "size": 140, "w": "Black", "beat": 1},
+  {"t": "check karo.", "size": 140, "w": "Black", "beat": 2, "underline": true}]},
+ {"bar": 10, "lines": [
+  {"t": "Ye Reel bhejo", "size": 130, "w": "Black", "beat": 0},
+  {"t": "EMI wale dost ko ↓", "size": 90, "w": "Bold", "beat": 1.5, "anim": "slide"}]},
+ {"bar": 11, "bars": 1.5, "flash": true, "lines": [
+  {"t": "RUPEE X-RAY", "size": 112, "w": "Black", "beat": 0, "track": 4},
+  {"t": "paise ka sach, bina filter", "size": 54, "w": "Medium", "beat": 1.5, "dim": true, "anim": "slide"},
+  {"t": "Follow karo →", "size": 64, "w": "Bold", "beat": 2.5, "anim": "slide"}]}
+]}
