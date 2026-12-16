@@ -6,8 +6,9 @@ from fx import *
 OUT = sys.argv[1]
 BPM = float(sys.argv[2]) if len(sys.argv) > 2 else 130
 EXT = sys.argv[3] if len(sys.argv) > 3 else None; BEAT = 60 / BPM; BAR = 4 * BEAT
-NB = 16; END = NB * BAR + 0.2
-DROP = 9 * BAR
+PX = 2  # extra bars of slower receipt printing (readability)
+NB = 16 + PX + 2; END = NB * BAR + 0.2
+DROP = (9 + PX) * BAR
 SR = 44100; N = int((END + 1) * SR)
 L = np.zeros(N); R = np.zeros(N); rng = np.random.default_rng(21)
 def t_(d): return np.arange(int(d * SR)) / SR
@@ -122,11 +123,11 @@ for fi in range(int(END * FPS)):
         big(fr, 'Tumhari EMI ka', H / 2 - 90, 120, min(1, t * 5), p)
         if t > BAR: big(fr, 'naya bill aa gaya.', H / 2 + 70, 110, min(1, (t - BAR) * 5), ease_back((t - BAR) / 0.3), var='Bold')
     # receipt printing phase
-    if 2 * BAR <= t < 12.8 * BAR:
+    if 2 * BAR <= t < (12.8 + PX) * BAR:
         n = sum(1 for x in times if x <= t)
         cur = max([x for x in times if x <= t], default=print_t0)
         feed_anim = ease_out((t - cur) / 0.18)
-        exit_k = ease_out((t - 12 * BAR) / (BAR * 0.8)) if t > 12 * BAR else 0
+        exit_k = ease_out((t - (12 + PX) * BAR) / (BAR * 0.8)) if t > (12 + PX) * BAR else 0
         feed = (n - 1 + feed_anim) * LH + 150 if n else 60 * ease_out((t - print_t0) / 0.3)
         extra = 3.2 * LH * ease_out((t - DROP) / 0.25) if t >= DROP else 0
         feed += extra
@@ -161,8 +162,8 @@ for fi in range(int(END * FPS)):
         cv2.rectangle(fr, (PX0 - 10, SLOT - 12), (PX1 + 10, SLOT), (5, 5, 5), -1)
         blit(fr, mask('RUPEE X-RAY  THERMAL', MONO, 26, track=4), W / 2, SLOT - 42, 1, 0.6, (160, 160, 160))
     # after receipt: big punch lines
-    segs = [(12.8 * BAR, 14.5 * BAR, ['Floating rate loan?', 'Bank ka SMS', 'check karo.']),
-            (14.5 * BAR, NB * BAR - 0.9, ['Ye Reel bhejo', 'EMI wale dost ko ↓'])]
+    segs = [((12.8 + PX) * BAR, (15.5 + PX) * BAR, ['Floating rate loan?', 'Bank ka SMS', 'check karo.']),
+            ((15.5 + PX) * BAR, NB * BAR - 0.9, ['Ye Reel bhejo', 'EMI wale dost ko ↓'])]
     for st, en, lines in segs:
         if st <= t < en:
             lt = t - st

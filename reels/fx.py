@@ -80,12 +80,30 @@ def encoder(out, music):
                              '-af', 'loudnorm=I=-14:TP=-1.5:LRA=9', '-c:a', 'aac', '-b:a', '192k', '-ar', '44100',
                              '-shortest', '-movflags', '+faststart', out], stdin=subprocess.PIPE)
 
+
+# ---------- reading holds: freeze the frame at script time h for d extra seconds ----------
+HOLDS = sorted((float(a), float(b)) for a, b in (p.split(':') for p in os.environ.get('HOLDS', '').split(',') if p))
+def O(s):
+    """script time -> output time"""
+    return s + sum(d for h, d in HOLDS if h < s)
+def S(o):
+    """output time -> script time"""
+    acc = 0.0
+    for h, d in HOLDS:
+        if o < h + acc: return o - acc
+        if o < h + acc + d: return h
+        acc += d
+    return o - acc
+
 # ---------- shared helpers for the format renderers ----------
 LIB = '/home/claude/reel/music_lib/'
 WHITE = (240, 240, 236)
 def make_music(track, track_drop, video_drop, end, out, intro_lp=0.0, impact_at=None):
     """Cut a library track so its drop lands on video_drop; fades; optional muffled intro; optional sub-impact."""
-    import subprocess, numpy as np, wave
+    import subprocess, numpy as np, wave, json
+    video_drop, end = O(video_drop), O(end)
+    if impact_at is not None: impact_at = O(impact_at)
+    if intro_lp: intro_lp = O(intro_lp)
     off = max(0.0, track_drop - video_drop)
     lead = max(0.0, video_drop - track_drop)
     af = f"atrim=start={off:.3f},asetpts=PTS-STARTPTS"
@@ -94,7 +112,11 @@ def make_music(track, track_drop, video_drop, end, out, intro_lp=0.0, impact_at=
     if intro_lp:
         af = (f"{af},asplit=2[a][b];[a]atrim=0:{intro_lp:.3f},lowpass=f=900,volume=1.5[i];"
               f"[b]atrim={intro_lp:.3f},asetpts=PTS-STARTPTS[r];[i][r]concat=n=2:v=0:a=1")
-    af += f",afade=t=in:d=0.25,afade=t=out:st={end-1.5:.3f}:d=1.5"
+    try: dur = {x['file']: x['dur'] for x in json.load(open(LIB + 'library.json'))}[track]
+    except Exception: dur = 1e9
+    stop = min(end, dur - off + lead)
+    if stop < end: print(f'WARN {track}: track ends at {stop:.1f}s, video {end:.1f}s; fading early')
+    af += f",apad,atrim=0:{end:.3f},afade=t=in:d=0.25,afade=t=out:st={stop-1.5:.3f}:d=1.5"
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', LIB + track, '-filter_complex', af, '-ar', '44100', '-ac', '2', out], check=True)
     if impact_at is not None:
         import soundfile as sf
@@ -115,8 +137,8 @@ def pop(t, t0, d=0.28):
 def render(draw, end, music, out, grain_amt=8, seed=3):
     G = grains(6, grain_amt, seed)
     enc = encoder(out, music)
-    for fi in range(int(end * FPS)):
-        t = fi / FPS
+    for fi in range(int(O(end) * FPS)):
+        t = S(fi / FPS)
         fr = draw(t, fi)
         fr += G[fi % 6]
         np.clip(fr, 0, 255, out=fr)
