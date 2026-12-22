@@ -1,0 +1,23 @@
+{
+  "metadata": {
+    "soundFile": "/home/claude/rupee-xray-cast/film1/t4.wav",
+    "duration": 2.11
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.04, "value": "B" },
+    { "start": 0.04, "end": 0.07, "value": "A" },
+    { "start": 0.07, "end": 0.30, "value": "B" },
+    { "start": 0.30, "end": 0.37, "value": "G" },
+    { "start": 0.37, "end": 0.51, "value": "D" },
+    { "start": 0.51, "end": 1.00, "value": "B" },
+    { "start": 1.00, "end": 1.15, "value": "X" },
+    { "start": 1.15, "end": 1.21, "value": "B" },
+    { "start": 1.21, "end": 1.40, "value": "D" },
+    { "start": 1.40, "end": 1.54, "value": "B" },
+    { "start": 1.54, "end": 1.68, "value": "F" },
+    { "start": 1.68, "end": 1.75, "value": "B" },
+    { "start": 1.75, "end": 1.82, "value": "C" },
+    { "start": 1.82, "end": 2.10, "value": "B" },
+    { "start": 2.10, "end": 2.11, "value": "X" }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "metadata": {
+    "soundFile": "/home/claude/rupee-xray-cast/film1/t10.wav",
+    "duration": 4.05
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.13, "value": "C" },
+    { "start": 0.13, "end": 0.41, "value": "B" },
+    { "start": 0.41, "end": 0.53, "value": "A" },
+    { "start": 0.53, "end": 0.73, "value": "F" },
+    { "start": 0.73, "end": 0.94, "value": "E" },
+    { "start": 0.94, "end": 1.01, "value": "F" },
+    { "start": 1.01, "end": 1.29, "value": "E" },
+    { "start": 1.29, "end": 1.50, "value": "C" },
+    { "start": 1.50, "end": 1.57, "value": "B" },
+    { "start": 1.57, "end": 1.64, "value": "E" },
+    { "start": 1.64, "end": 1.78, "value": "F" },
+    { "start": 1.78, "end": 1.99, "value": "X" },
+    { "start": 1.99, "end": 2.19, "value": "B" },
+    { "start": 2.19, "end": 2.61, "value": "C" },
+    { "start": 2.61, "end": 2.70, "value": "A" },
+    { "start": 2.70, "end": 2.76, "value": "C" },
+    { "start": 2.76, "end": 2.89, "value": "G" },
+    { "start": 2.89, "end": 2.96, "value": "E" },
+    { "start": 2.96, "end": 3.03, "value": "F" },
+    { "start": 3.03, "end": 3.38, "value": "B" },
+    { "start": 3.38, "end": 3.46, "value": "A" },
+    { "start": 3.46, "end": 3.54, "value": "C" },
+    { "start": 3.54, "end": 3.62, "value": "A" },
+    { "start": 3.62, "end": 3.76, "value": "C" },
+    { "start": 3.76, "end": 3.83, "value": "B" },
+    { "start": 3.83, "end": 3.97, "value": "C" },
+    { "start": 3.97, "end": 4.04, "value": "B" },
+    { "start": 4.04, "end": 4.05, "value": "X" }
+  ]
+}
